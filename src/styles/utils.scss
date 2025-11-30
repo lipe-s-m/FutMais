@@ -1,0 +1,7 @@
+// src/_utils.scss
+@use "sass:math";
+
+// Note o "$context: 16". Isso define 16 como PADRÃO se você não passar nada.
+@function rem($pixel, $context: 16) {
+  @return math.div($pixel, $context) * 1rem;
+}

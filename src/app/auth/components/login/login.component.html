@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="content dark-form">
+
+    <h1>Bem vindo!</h1>
+    <p>Por favor, faça login para continuar.</p>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="inputs">
+
+
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <mat-icon aria-hidden="false" matPrefix aria-label="Example email icon" fontIcon="email"></mat-icon>
+          <input matInput type="email" formControlName="email" required />
+          <mat-error class="warning" *ngIf="form.controls.email.invalid && form.controls.email.touched">Email inválido</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Senha</mat-label>
+          <input matInput [type]="hide() ? 'password' : 'text'" formControlName="password" required />
+          <mat-icon aria-hidden="false" matPrefix aria-label="Example lock icon" fontIcon="lock"></mat-icon>
+          <mat-error class="warning" *ngIf="form.controls.password.invalid && form.controls.password.touched">Senha inválida</mat-error>
+          <mat-icon class="click-icon" matSuffix (click)="switchPasswordVisibility($event)">
+            {{ hide() ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </mat-form-field>
+      </div>
+
+      <button mat-raised-button color="primary" class="botao-grande" [disabled]="form.invalid">Entrar</button>
+    </form>
+    <hr>
+    <p>Não tem uma conta? <a (click)="trocarParaRegister()">Cadastre-se</a></p>
+
+  </div>
+
+</div>
